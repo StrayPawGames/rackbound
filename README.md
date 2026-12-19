@@ -3,7 +3,7 @@
 
 ## Local Playwright baseline
 
-Use Node.js, npm and a full Git checkout containing release commit `8cee7a6`. For a shallow clone, run `git fetch --unshallow` first. From the repository root, install dependencies once and run the suite.
+Use Node.js, npm and Git. From the repository root, install dependencies once and run the suite.
 
 ```sh
 npm ci
@@ -11,7 +11,19 @@ npx playwright install chromium webkit
 npx playwright test
 ```
 
-Playwright starts and stops a loopback Node server on port 4173. Keep that port free. The server exposes only the pinned v0.16.9 Git blob at `/index.html`. Local HTML edits will not affect these results. See [baseline notes](BASELINE.md) for the collision, release identity and test scope.
+Playwright starts and stops a loopback Node server on port 4173. Keep that port free. The server exposes only `/index.html`. Development mode is the default and reads the working tree on each request. GitHub Actions explicitly selects development. Reference mode reads the immutable v0.16.9 blob from commit `8cee7a6` and requires that object locally. If missing in a shallow clone, fetch the history with `git fetch --unshallow`. Missing reference objects and unknown modes fail the run.
+
+Run either matrix from a POSIX shell.
+
+```sh
+# Development (default)
+npx playwright test --repeat-each=3 --workers=5
+
+# Reference
+RACKBOUND_MODE=reference npx playwright test --repeat-each=3 --workers=5
+```
+
+The test server logs the source it selected. The smoke test checks the exact release title. Review that assertion deliberately when changing versions. See [baseline notes](BASELINE.md) for the collision, release identity and test scope.
 
 Run one profile or open the latest HTML report with these commands.
 
@@ -42,3 +54,9 @@ Use `setupGame(page, options)` from `tests/gameplay.js` once per fresh Playwrigh
 - Await `game.snapshot()` for a frozen copy. Await `game.shootAndWait({ angle: 0, power: 25 })` to fire rightward and return a frozen snapshot after rolling stops. Angles are clockwise radians from right, power is 5–100. Supply an optional `meteorTarget: { x, y }` for Meteor.
 
 The harness leaves frame timing and physics unchanged. Assert gameplay outcomes with tolerances for positions. Shot resolution excludes delayed reward dialogs.
+
+## Repository integrity and public packaging
+
+Run `npm run check:paths` to check tracked and nonignored untracked names, including directory prefixes. Playwright runs this check before serving, and CI also runs it before installing dependencies. Use a distinct name for historical builds under `archive/`.
+
+Run `npm run package:public` with tar installed to create the local `rackbound-public.tar`. Inspect it with `tar -tf rackbound-public.tar`. The sole intended public file is the self-contained working-tree `index.html`. Keep the repository root private. It includes legacy and lab builds, tests, reports and development tooling. Packaging does not deploy anything.

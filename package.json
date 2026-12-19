@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "check:paths": "node scripts/check-paths.js",
+    "test": "playwright test",
+    "package:public": "npm run check:paths && tar -cf rackbound-public.tar index.html"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/StrayPawGames/rackbound.git"

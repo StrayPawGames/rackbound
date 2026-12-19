@@ -1,5 +1,11 @@
 # Rackbound v0.16.9 baseline
 
+## Recovery status
+
+The original baseline below records the investigation at `783d487`. Recovery on `recovery/v0.16.9-integrity` preserved that commit, moved E01.5 intact to `archive/rackbound-e01.5.html` and restored the release to lowercase `index.html`. Git operations used command-local `core.ignoreCase=false` with the uppercase entry moved first. Both original blob hashes were verified. The historical recovery proposal below is retained for context.
+
+Development mode now serves the working tree by default. Only explicit reference mode serves the pinned Git object. See [current commands](README.md).
+
 ## Release identity
 
 The locally available `origin/main` and `origin/backup/v0.16.9-pre-playtest` both point to `8cee7a6023aa6760d60e7a1bdbe0f8c0a79a8062`. Its lowercase `index.html` is the 288,303-byte release with pull controls, eight encounters and two bosses. The server reads its Git blob `0fe4358bd71eef90f541392cfc87b6ad4b69c9e8` directly. The smoke test also checks the exact document title.
@@ -34,3 +40,7 @@ The suite runs two smoke checks and 20 gameplay scenarios per profile. Each game
 On `playtest/stabilization` at `6e2a44a` with the baseline changes, the initial 15 checks passed on the pinned release. The first full run passed 189 of 198. All nine kick attempts failed because the spare ball started 24.17 units from the cue, overlapping the 33-unit diameter. Moving the spare away and rejecting overlapping fixtures corrected this setup error. The bank, graze and kick checks now also observe real rail velocity reversals.
 
 The final `npx playwright test --repeat-each=3 --workers=5` run passed 198 of 198 in 1.6 minutes with no retries. Desktop Chromium, Pixel 5 Chromium and iPhone 12 WebKit each passed 66 of 66. Each profile ran six smoke checks, nine original gameplay checks and 51 additional gameplay checks across three repetitions. No inconsistent outcomes or gameplay defects reproduced within this scope.
+
+## Recovery verification
+
+The default working-tree matrix passed 198/198 in 1.6 minutes with five workers and three repetitions. Each profile passed 66/66. A separate reference smoke run passed 6/6. A temporary entry point changed between requests proved development followed the edits while reference kept returning the original release bytes. The public tar contained only index.html with the canonical blob hash. The path checker rejected the original tree from 783d487 and accepted the recovered tree.

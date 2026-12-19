@@ -11,7 +11,8 @@ module.exports = defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [['list'], ['html', { open: 'never' }]],
   webServer: {
-    command: 'node tests/baseline-server.js',
+    command: 'node scripts/check-paths.js && node tests/baseline-server.js',
+    stdout: 'pipe',
     url: baseURL + '/index.html',
     reuseExistingServer: false,
   },
