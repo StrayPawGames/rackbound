@@ -1,7 +1,11 @@
 name: Playwright Tests
 on:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
+      - recovery/v0.16.9-integrity
+      - playtest/stabilization
   pull_request:
     branches: [ main, master ]
 jobs:
