@@ -11,8 +11,8 @@ module.exports = defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: [['list'], ['html', { open: 'never' }]],
   webServer: {
-    command: 'python3 -m http.server 4173 --bind 127.0.0.1',
-    url: baseURL + '/Index.html',
+    command: 'node tests/baseline-server.js',
+    url: baseURL + '/index.html',
     reuseExistingServer: false,
   },
   use: {

@@ -1,9 +1,9 @@
 # rackbound
 
 
-## Local Playwright smoke tests
+## Local Playwright baseline
 
-Use Node.js with npm and Python 3. From the repository root, install dependencies once and run the suite.
+Use Node.js, npm and a full Git checkout containing release commit `8cee7a6`. For a shallow clone, run `git fetch --unshallow` first. From the repository root, install dependencies once and run the suite.
 
 ```sh
 npm ci
@@ -11,7 +11,7 @@ npx playwright install chromium webkit
 npx playwright test
 ```
 
-Playwright starts and stops a Python HTTP server on 127.0.0.1:4173. Keep that port free. Tests target the uppercase `Index.html` build. Git also tracks a different `index.html` build, which can collide on case-insensitive filesystems.
+Playwright starts and stops a loopback Node server on port 4173. Keep that port free. The server exposes only the pinned v0.16.9 Git blob at `/index.html`. Local HTML edits will not affect these results. See [baseline notes](BASELINE.md) for the collision, release identity and test scope.
 
 Run one profile or open the latest HTML report with these commands.
 
@@ -26,18 +26,19 @@ Each profile checks HUD initialization, visible canvas pixel variation and uncau
 
 ### Gameplay harness
 
-Run the three gameplay scenarios on all profiles, or repeat the entire suite three times.
+Run the initial three gameplay scenarios, the 17 additional scenarios, or the full suite three times on all profiles.
 
 ```sh
 npx playwright test tests/gameplay.spec.js
-npx playwright test --repeat-each=3 --workers=4
+npx playwright test tests/regression.spec.js
+npx playwright test --repeat-each=3 --workers=5
 ```
 
 Use `setupGame(page, options)` from `tests/gameplay.js` once per fresh Playwright page. The helper seeds Math.random before navigation (default 42), dismisses the initial reward and calls the game's rack setup. No harness script is loaded by the game. Publish only game assets and exclude the tests directory.
 
-- `encounter` selects tables 0–3 or the Warden (4). `life` sets remaining strokes. `openingBreak` defaults to true.
+- `encounter` selects tables 0–2 and 4–6, the Warden (3) or the Cryomancer (7). `life` sets remaining strokes. `openingBreak` defaults to true.
 - Omit `balls` for the encounter rack or pass stationary balls as `{ n, x, y }` in canvas coordinates, cue ball 0 first.
-- `abilities` uses the game's build format, for example `{ 0: { k: 'meteor', l: 2 }, 1: { k: 'magnet', l: 3 }, p: { k: 'precision', l: 1 } }`. Other numbered-ball keys are black, strength and ricochet.
+- `abilities` uses the game's build format, for example `{ 0: { k: 'meteor', l: 2 }, 1: { k: 'magnet', l: 3 }, p: { k: 'precision', l: 1 } }`. Other numbered-ball keys are black, strength, overload and ricochet. Use `covers: { 3: 2 }` to initialize a two-hit Warden cover on pocket 3.
 - Await `game.snapshot()` for a frozen copy. Await `game.shootAndWait({ angle: 0, power: 25 })` to fire rightward and return a frozen snapshot after rolling stops. Angles are clockwise radians from right, power is 5–100. Supply an optional `meteorTarget: { x, y }` for Meteor.
 
 The harness leaves frame timing and physics unchanged. Assert gameplay outcomes with tolerances for positions. Shot resolution excludes delayed reward dialogs.

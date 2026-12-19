@@ -16,7 +16,7 @@ async function setupGame(page, { seed = 42, ...scenario } = {}) {
       return state / 4294967296;
     };
   }, seed);
-  await page.goto('/Index.html');
+  await page.goto('/index.html');
   await page.evaluate(config => {
     stage = config.encounter ?? 0;
     strokes = config.life ?? 9;
@@ -27,14 +27,25 @@ async function setupGame(page, { seed = 42, ...scenario } = {}) {
     if (config.balls) {
       if (config.balls[0]?.n !== 0) throw Error('Place cue ball 0 first');
       balls = config.balls.map(({ n, x, y }) => ({ n, x, y, vx: 0, vy: 0 }));
+      for (const [i, b] of balls.entries()) {
+        if (balls.slice(0, i).some(a => Math.hypot(a.x - b.x, a.y - b.y) < 2 * R - 1e-6)) {
+          throw Error('Overlapping fixture at ball ' + b.n);
+        }
+      }
+    }
+    if (config.covers) {
+      panic = true;
+      panicCovers = config.covers;
     }
     breaking = config.openingBreak ?? true;
     ui();
   }, scenario);
+  if (await page.locator('#introGo').isVisible()) await page.locator('#introGo').click();
 
   async function snapshot() {
     return freeze(await page.evaluate(() => ({
       balls, abilities: build, life: strokes, encounter: stage, openingBreak: breaking,
+      iceTarget, iceZone, panicCovers, meteorUsed, turn, modal,
       shots, potted, shotPots, scratch, rolling, placing, ended, blocked, warning,
       powers: Array.from(shotPowers), sizes, streak, bankCount, comboCount,
     })));
@@ -50,9 +61,12 @@ async function setupGame(page, { seed = 42, ...scenario } = {}) {
         if (!meteor) throw Error('Meteor unavailable');
         setTarget(input.meteorTarget);
       }
-      return shots;
+      // Invoke the release handler even when the legacy button is hidden.
+      const before = shots;
+      $('shoot').click();
+      if (shots !== before + 1) throw Error('Game rejected the shot');
+      return before;
     }, { radians, power, meteorTarget });
-    await page.locator('#shoot').click();
     await page.waitForFunction(before => shots === before + 1 && !rolling, previous,
       { timeout: 35000 });
     return snapshot();

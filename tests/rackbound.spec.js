@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/Index.html');
+  await page.goto('/index.html');
 });
 
 test.afterEach(async ({ page }) => {
@@ -10,9 +10,9 @@ test.afterEach(async ({ page }) => {
 });
 
 test('Rackbound initializes the game HUD', async ({ page }) => {
-  await expect(page).toHaveTitle(/Rackbound/);
+  await expect(page).toHaveTitle('Rackbound — 0.16.9');
   await expect(page.locator('#stage')).toHaveText(/\S/);
-  await expect(page.locator('#shoot')).toBeVisible();
+  await expect(page.locator('#pull')).toBeVisible();
 });
 
 test('the pool table canvas displays nonuniform pixels', async ({ page }) => {
