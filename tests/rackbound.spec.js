@@ -10,7 +10,7 @@ test.afterEach(async ({ page }) => {
 });
 
 test('Rackbound initializes the game HUD', async ({ page }) => {
-  const version = process.env.RACKBOUND_MODE === 'reference' ? '0.16.9' : '0.16.10';
+  const version = process.env.RACKBOUND_MODE === 'reference' ? '0.16.9' : '0.16.11';
   await expect(page).toHaveTitle('Rackbound — ' + version);
   await expect(page.locator('h1')).toHaveText('Rackbound · ' + version);
   await expect(page.locator('#stage')).toHaveText(/\S/);
