@@ -19,11 +19,14 @@ Run either matrix from a POSIX shell.
 # Development (default)
 npx playwright test --repeat-each=3 --workers=5
 
-# Reference
-RACKBOUND_MODE=reference npx playwright test --repeat-each=3 --workers=5
+# Reference, original 198 checks
+RACKBOUND_MODE=reference npx playwright test tests/rackbound.spec.js tests/gameplay.spec.js tests/regression.spec.js --repeat-each=3 --workers=5
+
+# Development, pullback interactions only
+npx playwright test tests/pullback.spec.js
 ```
 
-The test server logs the source it selected. The smoke test checks the exact release title. Review that assertion deliberately when changing versions. See [baseline notes](BASELINE.md) for the collision, release identity and test scope.
+See [pullback QA](PULLBACK.md) for v0.16.10 behavior, input diagnostics and physical device checks. The pullback suite targets the new controls and deliberately exposes failures on v0.16.9. The test server logs the source it selected. The smoke test checks the exact release title. Review that assertion deliberately when changing versions. See [baseline notes](BASELINE.md) for the collision, release identity and test scope.
 
 Run one profile or open the latest HTML report with these commands.
 
