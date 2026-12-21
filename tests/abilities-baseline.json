@@ -1,0 +1,750 @@
+{
+  "pair": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 2,
+      "shotPots": 2,
+      "streak": 2,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [],
+      "events": [
+        "pot",
+        "pot"
+      ],
+      "powers": [],
+      "sizes": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "carry": [],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          true,
+          378,
+          325
+        ],
+        [
+          3,
+          false,
+          210,
+          100
+        ]
+      ]
+    }
+  ],
+  "holes": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 2,
+      "shotPots": 2,
+      "streak": 2,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [],
+      "events": [
+        "pot",
+        "black",
+        "pot",
+        "black"
+      ],
+      "powers": [
+        "Black Hole"
+      ],
+      "sizes": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "carry": [
+        [
+          2,
+          3,
+          1,
+          false
+        ],
+        [
+          3,
+          3,
+          1,
+          false
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          true,
+          378,
+          325
+        ],
+        [
+          3,
+          false,
+          210,
+          100
+        ]
+      ]
+    }
+  ],
+  "growth": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 2,
+      "shotPots": 2,
+      "streak": 2,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [
+        "strength",
+        "strength"
+      ],
+      "events": [
+        "pot",
+        "strength",
+        "pot",
+        "strength"
+      ],
+      "powers": [
+        "Strength"
+      ],
+      "sizes": [
+        32,
+        32,
+        38,
+        38,
+        32,
+        32
+      ],
+      "carry": [],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          true,
+          378,
+          325
+        ],
+        [
+          3,
+          false,
+          210,
+          100
+        ]
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 2,
+      "shotPots": 2,
+      "streak": 2,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [],
+      "events": [
+        "pot",
+        "strength",
+        "pot",
+        "black"
+      ],
+      "powers": [
+        "Strength",
+        "Black Hole"
+      ],
+      "sizes": [
+        32,
+        29,
+        38,
+        29,
+        32,
+        29
+      ],
+      "carry": [
+        [
+          2,
+          3,
+          1,
+          false
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          310
+        ],
+        [
+          2,
+          true,
+          57,
+          341
+        ],
+        [
+          3,
+          false,
+          210,
+          100
+        ]
+      ]
+    }
+  ],
+  "overload": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 3,
+      "shotPots": 3,
+      "streak": 3,
+      "scratch": false,
+      "meteorUsed": true,
+      "effects": [],
+      "events": [
+        "pot",
+        "meteor",
+        "strength",
+        "pot",
+        "black",
+        "pot",
+        "strength",
+        "meteor"
+      ],
+      "powers": [
+        "Magnet",
+        "Strength",
+        "Meteor",
+        "Black Hole",
+        "Overload"
+      ],
+      "sizes": [
+        47,
+        29,
+        35,
+        29,
+        35,
+        29
+      ],
+      "carry": [
+        [
+          3,
+          3,
+          1,
+          false
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          581.5547
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          true,
+          378,
+          325
+        ],
+        [
+          3,
+          false,
+          210,
+          497.7674
+        ],
+        [
+          4,
+          false,
+          210,
+          534.2182
+        ],
+        [
+          5,
+          true,
+          42,
+          42
+        ],
+        [
+          6,
+          false,
+          210,
+          448.3934
+        ]
+      ]
+    }
+  ],
+  "final": [
+    {
+      "stage": 0,
+      "strokes": 8,
+      "modal": true,
+      "shots": 1,
+      "potted": 2,
+      "shotPots": 2,
+      "streak": 2,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [],
+      "events": [
+        "pot",
+        "black",
+        "pot",
+        "strength"
+      ],
+      "powers": [
+        "Black Hole",
+        "Strength"
+      ],
+      "sizes": [
+        29,
+        32,
+        29,
+        38,
+        29,
+        32
+      ],
+      "carry": [
+        [
+          2,
+          3,
+          1,
+          false
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          true,
+          378,
+          325
+        ]
+      ]
+    }
+  ],
+  "magnet": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 2,
+      "shotPots": 2,
+      "streak": 2,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [],
+      "events": [
+        "pot",
+        "pot",
+        "black"
+      ],
+      "powers": [
+        "Magnet",
+        "Black Hole"
+      ],
+      "sizes": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "carry": [
+        [
+          2,
+          3,
+          1,
+          false
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          50,
+          310.3332
+        ],
+        [
+          2,
+          true,
+          53.624,
+          320.4023
+        ],
+        [
+          3,
+          false,
+          210,
+          100
+        ]
+      ]
+    }
+  ],
+  "meteor": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 2,
+      "shotPots": 2,
+      "streak": 2,
+      "scratch": false,
+      "meteorUsed": true,
+      "effects": [],
+      "events": [
+        "meteor",
+        "pot",
+        "black",
+        "pot",
+        "strength",
+        "meteor"
+      ],
+      "powers": [
+        "Meteor",
+        "Black Hole",
+        "Strength"
+      ],
+      "sizes": [
+        29,
+        32,
+        29,
+        38,
+        29,
+        32
+      ],
+      "carry": [
+        [
+          2,
+          3,
+          1,
+          false
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          325
+        ],
+        [
+          1,
+          true,
+          53.8788,
+          325
+        ],
+        [
+          2,
+          true,
+          366.1212,
+          325
+        ],
+        [
+          3,
+          false,
+          210,
+          100
+        ]
+      ]
+    }
+  ],
+  "carry": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 1,
+      "shotPots": 1,
+      "streak": 1,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [],
+      "events": [
+        "pot",
+        "black"
+      ],
+      "powers": [
+        "Black Hole"
+      ],
+      "sizes": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "carry": [
+        [
+          2,
+          3,
+          2,
+          true
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          false,
+          210,
+          100
+        ]
+      ]
+    },
+    {
+      "stage": 0,
+      "strokes": 5,
+      "modal": false,
+      "shots": 2,
+      "potted": 1,
+      "shotPots": 0,
+      "streak": 0,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [],
+      "events": [
+        "pot",
+        "black"
+      ],
+      "powers": [],
+      "sizes": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "carry": [
+        [
+          2,
+          3,
+          1,
+          true
+        ]
+      ],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          false,
+          210,
+          100
+        ]
+      ]
+    },
+    {
+      "stage": 0,
+      "strokes": 4,
+      "modal": false,
+      "shots": 3,
+      "potted": 1,
+      "shotPots": 0,
+      "streak": 0,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [],
+      "events": [
+        "pot",
+        "black"
+      ],
+      "powers": [],
+      "sizes": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "carry": [],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          false,
+          210,
+          100
+        ]
+      ]
+    }
+  ],
+  "duplicate": [
+    {
+      "stage": 0,
+      "strokes": 6,
+      "modal": false,
+      "shots": 1,
+      "potted": 2,
+      "shotPots": 2,
+      "streak": 2,
+      "scratch": false,
+      "meteorUsed": false,
+      "effects": [
+        "strength",
+        "strength"
+      ],
+      "events": [
+        "pot",
+        "strength",
+        "pot",
+        "strength"
+      ],
+      "powers": [
+        "Strength"
+      ],
+      "sizes": [
+        35,
+        29,
+        47,
+        29,
+        35,
+        29
+      ],
+      "carry": [],
+      "positions": [
+        [
+          0,
+          false,
+          210,
+          510
+        ],
+        [
+          1,
+          true,
+          42,
+          325
+        ],
+        [
+          2,
+          false,
+          210,
+          100
+        ]
+      ]
+    }
+  ]
+}
