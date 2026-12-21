@@ -13,7 +13,7 @@ npx playwright test
 
 Playwright starts and stops a loopback Node server on port 4173. Keep that port free. The server exposes only `/index.html`. Development mode is the default and reads the working tree on each request. GitHub Actions explicitly selects development. Reference mode reads the immutable v0.16.9 blob from commit `8cee7a6` and requires that object locally. If missing in a shallow clone, fetch the history with `git fetch --unshallow`. Missing reference objects and unknown modes fail the run.
 
-The working build is v0.16.12. See [ability resolution and regression results](ABILITIES.md) for capture ordering, baseline fixtures and manual checks. See [physics timing and measurements](PHYSICS.md) for the accepted v0.16.10 comparison, simulation clocks and device QA. Run `npx playwright test tests/physics.spec.js` for the 14 timing scenarios on each browser. Each scenario drives the production animation callback at 30, 60 and 120 simulated FPS. The combined development suite has 192 profile tests per repetition.
+The working build is v0.16.13. See [Life and progression](LIFE.md) for shot settlement, rewards and edge-case tests. See [ability resolution and regression results](ABILITIES.md) for capture ordering, baseline fixtures and manual checks. See [physics timing and measurements](PHYSICS.md) for the accepted v0.16.10 comparison, simulation clocks and device QA. Run `npx playwright test tests/physics.spec.js` for the 14 timing scenarios on each browser. Each scenario drives the production animation callback at 30, 60 and 120 simulated FPS. The combined development suite has 267 profile tests per repetition.
 
 Run either matrix from a POSIX shell.
 
