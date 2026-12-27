@@ -25,6 +25,7 @@ A separate desktop Chromium probe injected a shot just past 25 seconds with temp
 ## Resolution order in v0.16.13
 
 1. Finish all substeps and their capture queues. Wait for Meteor flight and aftershock, temporary Magnet and nonpersistent gravity. The 25-second motion fallback still applies after those effects expire. An independent deadline at 40 simulated seconds bounds abnormal waits. Carried gravity retains the previous rest rule.
+   Before settling, recheck resting balls for captures made possible by a late pocket enlargement. Settlement waits again if one starts a blocking effect. See [late captures](ABILITIES.md#late-captures-before-settlement-stab-01).
 2. Compute clear from the absence of live numbered balls. The cue and the order of numbered captures do not affect this test.
 3. Charge one Life if scratched or if dry without opening protection. A dry selected Meteor always costs one, even on the break. A pot without a scratch costs zero. The lab remains exempt.
 4. Compute the capped result before writing Life once. The regular award is two and the boss award is four. Only the final result can cause death. A second finish request while idle does nothing.
@@ -81,6 +82,10 @@ All durations below use fixed 60 Hz simulation time. The motion fallback checks 
 ### Bounds
 
 A lone late Magnet can take the shot to roughly 26.6 seconds. A conservative bound for the current rules is 1501 ticks to exceed 25 seconds plus 8 × 97 ticks, or 37.95 seconds. This allows every numbered ball to cause a separate full 1.6 s extension plus a rounding tick. Effects from one capture run concurrently. A selected Meteor always finishes early and later activations require a numbered capture. This is a calculated upper bound, not an observed typical duration. Revisit it if the rack grows, a longer timer is added or abilities can renew without captures.
+
+### Late captures at the limits
+
+After 25 seconds a late capture still waits for the temporary effects it starts, up to the 40-second deadline. At the deadline, late captures and their immediate power effects still count toward Life, clear and pot totals. Remaining waits are then dropped, including a Meteor aftershock, and carried gravity is preserved. The shot settles once.
 
 ### Reproduction and recovery
 

@@ -308,6 +308,33 @@ function advanceMeteor(dt) {
   }
 }
 
+function canSettle() {
+  if (jump || aftershock) return false;
+  const remaining = live();
+  const stopped = remaining.every(b => speed(b) < 5);
+  const activeGravity = gravity.some(a => a.t > 0 && !a.persistent);
+  // The motion timeout must not cut off temporary abilities.
+  if (activeGravity || remaining.some(b => b.overMag > 0)) return false;
+  return stopped || elapsed > MOTION_TIMEOUT;
+}
+
+// A contact-pass Strength pot can enlarge a pocket around a ball already checked
+// in the last substep. Recheck resting positions before the shot settles. Every
+// repeat needs a new capture, so passes never exceed the live ball count plus one.
+function resolveLateCaptures() {
+  const pending = [];
+  let captured = false;
+  let again;
+  do {
+    again = false;
+    for (const b of live()) {
+      if (capture(b, b.x, b.y, pending)) again = captured = true;
+    }
+    resolveCaptures(pending);
+  } while (again);
+  return captured;
+}
+
 function simulateTick() {
   const dt = TICK_SECONDS;
   tickRoulette(dt);
@@ -338,18 +365,18 @@ function simulateTick() {
 
   // Drain captures first. A stuck effect must never bypass the deadline.
   if (elapsed + CLOCK_EPSILON >= SHOT_DEADLINE) {
-    jump = aftershock = null;
+    jump = null;
+    // Late captures still count. Only the waits they start are dropped.
+    resolveLateCaptures();
+    aftershock = null;
     for (const b of balls) b.overMag = 0;
     for (const field of gravity) field.t = 0;
     return finish();
   }
-  if (jump || aftershock) return;
-  const remaining = live();
-  const stopped = remaining.every(b => speed(b) < 5);
-  const activeGravity = gravity.some(a => a.t > 0 && !a.persistent);
-  // The motion timeout must not cut off temporary abilities.
-  if (activeGravity || remaining.some(b => b.overMag > 0)) return;
-  if (stopped || elapsed > MOTION_TIMEOUT) finish();
+  if (!canSettle()) return;
+  // A late capture can start an ability that moves balls or blocks settlement.
+  if (resolveLateCaptures() && !canSettle()) return;
+  finish();
 }
 
 function loop(t) {

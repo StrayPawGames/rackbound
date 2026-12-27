@@ -16,6 +16,16 @@ Both passes call cap inline. It marks out, stops velocity, accounts for scratch 
 4. Each event accounts for the cue scratch or object pot, bank, combo and distance, then runs its existing power once. Overload selects by distance then numeric ID. It can affect a later ball that will itself drop. Each source can target the same compatible ball independently. The target list excludes Overload, and target effects never dispatch capture handlers. Strength pocket ties retain ascending pocket index. Gravity first acts in the next force pass.
 5. After pair contacts, repeat detection at current positions and drain before returning from the substep. No queue survives to rest detection, finish, another shot, rack, encounter, save or run. Only established gameplay state such as enlarged pockets and eligible gravity carries forward.
 
+## Late captures before settlement (STAB-01)
+
+A Strength pot found by the contact pass can enlarge a pocket around a lower-numbered ball that the same pass has already checked. The next substep normally catches it. If this was the last substep of a tick and nothing blocked settlement, the shot ended first and the capture was credited to the next shot.
+
+When a shot is ready to settle, live balls are now rechecked at their resting positions in rack order through the same capture and queue functions. The recheck repeats until a pass finds nothing. Each repeat requires a new capture, so nine balls need at most ten passes. It applies no movement, impulse or rail response. If a late capture starts an ability that moves balls or blocks settlement, the shot keeps running. Contract items 1 to 5 are otherwise unchanged.
+
+`tests/late-capture.spec.js` covers this with real collisions, including Strength reaching a neighboring pocket. Those fixtures assert that the pot happens in the contact pass of substep 16. A swept-pass pot does not expose the defect. Three stubbed cases cover states that no single collision stages.
+
+Against the original v0.16.13 build at 0595d80, 18 of the 19 cases failed on each of the three profiles and the swept-pass control passed. With the correction all 57 executions passed. The full three-repeat run then passed 972/972, 324 per profile, with no failures, skips or retries. No existing fixture changed. Physical devices and remote CI were not tested.
+
 ## Reproduction and regression coverage
 
 Run from the repository root with development mode and the README browser prerequisites.
