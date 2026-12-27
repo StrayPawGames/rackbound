@@ -1,5 +1,8 @@
 # rackbound
 
+## AI-assisted development
+
+Read [AGENTS.md](AGENTS.md) for shared work, branching, review and approval rules. Claude Code also follows [CLAUDE.md](CLAUDE.md). Use the [implemented game design](docs/GAME_DESIGN.md) and [art production framework](docs/ART_DIRECTION.md) alongside the existing technical documents below. Keep private planning and unreleased concepts outside this public repository.
 
 ## Local Playwright baseline
 
@@ -64,4 +67,4 @@ The harness leaves frame timing and physics unchanged. Assert gameplay outcomes 
 
 Run `npm run check:paths` to check tracked and nonignored untracked names, including directory prefixes. Playwright runs this check before serving, and CI also runs it before installing dependencies. Use a distinct name for historical builds under `archive/`.
 
-Run `npm run package:public` with tar installed to create the local `rackbound-public.tar`. Inspect it with `tar -tf rackbound-public.tar`. The sole intended public file is the self-contained working-tree `index.html`. Keep the repository root private. It includes legacy and lab builds, tests, reports and development tooling. Packaging does not deploy anything.
+Run `npm run package:public` with tar installed to create the local `rackbound-public.tar`. Inspect it with `tar -tf rackbound-public.tar`. The sole intended public file is the self-contained working-tree `index.html`. Do not deploy the repository root. It includes legacy and lab builds, tests, reports and development tooling. Repository visibility is a separate creator decision; while public, keep confidential drafts outside GitHub. Packaging does not deploy anything.
