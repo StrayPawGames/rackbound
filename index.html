@@ -328,11 +328,40 @@ function resolveLateCaptures() {
   do {
     again = false;
     for (const b of live()) {
+      if (jump && !b.n) continue; // Airborne, as in step().
       if (capture(b, b.x, b.y, pending)) again = captured = true;
     }
     resolveCaptures(pending);
   } while (again);
   return captured;
+}
+
+// Deadline recovery only. An airborne position is not a resting place, so return the
+// cue to its takeoff or the nearest valid point on a 4-unit table grid. Eight balls,
+// the pockets and their covers cannot fill that grid. If corrupted state still
+// rejects every point, use the table center, which no pocket or cover can reach.
+function cancelFlight() {
+  const { x0, y0 } = jump;
+  const q = balls[0];
+  jump = null;
+  q.x = x0;
+  q.y = y0;
+  if (validCue()) return;
+  let best = { x: W / 2, y: H / 2 };
+  let nearest = Infinity;
+  for (let y = T + R; y <= Y - R; y += 4) {
+    for (let x = L + R; x <= X - R; x += 4) {
+      const distance = Math.hypot(x - x0, y - y0);
+      if (!(distance < nearest)) continue;
+      q.x = x;
+      q.y = y;
+      if (validCue()) {
+        best = { x, y };
+        nearest = distance;
+      }
+    }
+  }
+  Object.assign(q, best);
 }
 
 function simulateTick() {
@@ -365,9 +394,9 @@ function simulateTick() {
 
   // Drain captures first. A stuck effect must never bypass the deadline.
   if (elapsed + CLOCK_EPSILON >= SHOT_DEADLINE) {
-    jump = null;
     // Late captures still count. Only the waits they start are dropped.
     resolveLateCaptures();
+    if (jump) cancelFlight(); // After captures, so final pocket sizes apply.
     aftershock = null;
     for (const b of balls) b.overMag = 0;
     for (const field of gravity) field.t = 0;

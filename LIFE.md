@@ -87,6 +87,16 @@ A lone late Magnet can take the shot to roughly 26.6 seconds. A conservative bou
 
 After 25 seconds a late capture still waits for the temporary effects it starts, up to the 40-second deadline. At the deadline, late captures and their immediate power effects still count toward Life, clear and pot totals. Remaining waits are then dropped, including a Meteor aftershock, and carried gravity is preserved. The shot settles once.
 
+### Cancelled Meteor flight (VERIFY-01)
+
+If the deadline interrupts a Meteor flight, the airborne cue is excluded from the late capture recheck, as it is from ordinary substeps. Numbered balls still count. The flight is then cancelled and the cue returns to its takeoff point. If a ball, an enlarged pocket or a cover now makes that point invalid, recovery uses the nearest valid point on a 4-unit table grid. If corrupted state rejects every point, it uses the table center, which no pocket or cover can reach.
+
+Cancellation creates no scratch and grants no ball-in-hand. Meteor stays used. A dry cancelled flight costs one Life under the existing dry Meteor rule, and earlier pots keep their credit. A Meteor that lands in a pocket, including on the deadline tick, is grounded and still scratches.
+
+A flight lands within 0.65 seconds of its shot, so normal play and page interruptions cannot reach this path. `tests/meteor-cancel.spec.js` injects the shot clock. At 0595d80 the cue stayed in the pocket and scratched on the next shot. At 01615dd it scratched at once.
+
+On each of the three profiles, 14 of the 19 cases failed at 0595d80 and 15 failed at 01615dd. All passed with the correction. The full three-repeat run passed 1143/1143, 381 per profile, with no failures, skips or retries. Physical devices and remote CI were not tested.
+
 ### Reproduction and recovery
 
 The initial v0.16.13 motion fallback ran after all effect checks. Five injected cases remained rolling after 900 ticks starting at elapsed 25 on desktop Chromium. Infinite gravity, a Magnet timer too large to decrement, NaN flight, NaN aftershock and repeated valid Magnet refreshes all bypassed settlement. NaN flight also invalidated the cue position. These are fault injections. No ordinary gameplay path was found to generate them.
